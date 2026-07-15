@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  frontend-build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build
+      - name: Run Lighthouse CI
+        run: npx @lhci/cli@0.13.x autorun || true
+
+  contract-build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Build Escrow Contract
+        working-directory: contracts/escrow-contract
+        run: cargo build --target wasm32-unknown-unknown --release
+      - name: Build Gig Contract
+        working-directory: contracts/job-contract
+        run: cargo build --target wasm32-unknown-unknown --release
+      - name: Build Reputation Contract
+        working-directory: contracts/reputation-contract
+        run: cargo build --target wasm32-unknown-unknown --release
+      - name: Test Escrow Contract
+        working-directory: contracts/escrow-contract
+        run: |
+          cargo generate-lockfile
+          cargo update -p ed25519-dalek@3.0.0 --precise 2.1.1 || true
+          cargo test
+      - name: Test Gig Contract
+        working-directory: contracts/job-contract
+        run: |
+          cargo generate-lockfile
+          cargo update -p ed25519-dalek@3.0.0 --precise 2.1.1 || true
+          cargo test
+      - name: Test Reputation Contract
+        working-directory: contracts/reputation-contract
+        run: |
+          cargo generate-lockfile
+          cargo update -p ed25519-dalek@3.0.0 --precise 2.1.1 || true
+          cargo test
