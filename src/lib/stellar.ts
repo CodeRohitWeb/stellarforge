@@ -116,14 +116,25 @@ export class StellarHelper {
     const simulation = await this.rpcServer.simulateTransaction(tx);
 
     if (StellarSdk.rpc.Api.isSimulationError(simulation)) {
-      const errMsg = simulation.error || 'Simulation failed';
-      if (errMsg.includes('Contract, #2') || errMsg.includes('NotInitialized')) {
-        throw new Error('Contract is not initialized. Please initialize the contract first.');
+      let errMsg = '';
+      if (typeof simulation.error === 'string') {
+        errMsg = simulation.error;
+      } else if (simulation.error) {
+        errMsg = JSON.stringify(simulation.error);
+      } else {
+        errMsg = 'Simulation failed without explicit error string';
+      }
+
+      // Check events if available
+      const eventsStr = simulation.events ? JSON.stringify(simulation.events) : '';
+      
+      if (errMsg.includes('Contract, #2') || errMsg.includes('NotInitialized') || eventsStr.includes('Contract, #2')) {
+        throw new Error('Contract is not initialized. Please initialize the contract first. Original error: ' + errMsg);
       }
       if (errMsg.toLowerCase().includes('balance') || errMsg.toLowerCase().includes('insufficient')) {
         throw new Error('Insufficient XLM balance for transaction fees.');
       }
-      throw new Error(`Contract simulation failed: ${errMsg}`);
+      throw new Error(`Contract simulation failed: ${errMsg}\nEvents: ${eventsStr}`);
     }
 
     const preparedTx = StellarSdk.rpc.assembleTransaction(tx, simulation).build();

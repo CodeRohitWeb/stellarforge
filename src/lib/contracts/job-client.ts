@@ -134,7 +134,7 @@ export class JobContractClient {
       return await callCreate();
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : '';
-      if (msg.includes('not initialized')) {
+      if (msg.toLowerCase().includes('not initialized') || msg.includes('Contract, #2')) {
         /* Auto-initialize contract if uninitialized */
         await this.initializeContract(params.publicKey);
         return await callCreate();
