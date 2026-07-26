@@ -9,11 +9,16 @@
 [![Network](https://img.shields.io/badge/Network-Stellar_Testnet-06b6d4?style=for-the-badge&logo=stellar)](https://stellar.expert/explorer/testnet)
 [![Built for RiseIn](https://img.shields.io/badge/Built_for-RiseIn_Level_3-10b981?style=for-the-badge)](https://www.risein.com/)
 
-**[🌍 Live Demo: View Deployed App](https://stellarforge.netlify.app/)** *(Replace with actual link if different)*
-<br/>
-**[🎥 Watch the Demo Video on Google Drive](https://drive.google.com/file/d/1v3pDnLrf_hNgqLtRHn33UgUV64BfRDxL/view?usp=sharing)**
-
 </div>
+
+---
+
+## 📌 Submission Links
+
+| Resource | Link |
+|----------|------|
+| **🌍 Live Demo App** | [stellarforge.netlify.app](https://stellarforge.netlify.app/) |
+| **🎥 Demo Video** | [Watch on Google Drive](https://drive.google.com/file/d/1v3pDnLrf_hNgqLtRHn33UgUV64BfRDxL/view?usp=sharing) |
 
 ---
 
