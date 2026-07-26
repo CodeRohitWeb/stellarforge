@@ -117,6 +117,9 @@ export class StellarHelper {
 
     if (StellarSdk.rpc.Api.isSimulationError(simulation)) {
       const errMsg = simulation.error || 'Simulation failed';
+      if (errMsg.includes('Contract, #2') || errMsg.includes('NotInitialized')) {
+        throw new Error('Contract is not initialized. Please initialize the contract first.');
+      }
       if (errMsg.toLowerCase().includes('balance') || errMsg.toLowerCase().includes('insufficient')) {
         throw new Error('Insufficient XLM balance for transaction fees.');
       }
@@ -149,25 +152,29 @@ export class StellarHelper {
       return null;
     }
 
-    const sourceAccount = await this.server.loadAccount(params.publicKey);
-    const contract = new StellarSdk.Contract(params.contractId);
-    const args = params.args || [];
+    try {
+      const sourceAccount = await this.server.loadAccount(params.publicKey);
+      const contract = new StellarSdk.Contract(params.contractId);
+      const args = params.args || [];
 
-    const tx = new StellarSdk.TransactionBuilder(sourceAccount, {
-      fee: StellarSdk.BASE_FEE,
-      networkPassphrase: NETWORK_PASSPHRASE,
-    })
-      .addOperation(contract.call(params.method, ...args))
-      .setTimeout(30)
-      .build();
+      const tx = new StellarSdk.TransactionBuilder(sourceAccount, {
+        fee: StellarSdk.BASE_FEE,
+        networkPassphrase: NETWORK_PASSPHRASE,
+      })
+        .addOperation(contract.call(params.method, ...args))
+        .setTimeout(30)
+        .build();
 
-    const simulation = await this.rpcServer.simulateTransaction(tx);
+      const simulation = await this.rpcServer.simulateTransaction(tx);
 
-    if (StellarSdk.rpc.Api.isSimulationError(simulation)) {
-      throw new Error(`Read failed: ${simulation.error}`);
+      if (StellarSdk.rpc.Api.isSimulationError(simulation)) {
+        return null;
+      }
+
+      return simulation.result?.retval || null;
+    } catch {
+      return null;
     }
-
-    return simulation.result?.retval || null;
   }
 
   /* ─── Transaction Polling ─── */

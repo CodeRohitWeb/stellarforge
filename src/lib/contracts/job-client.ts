@@ -1,6 +1,6 @@
 import * as StellarSdk from '@stellar/stellar-sdk';
 import { stellar } from '../stellar';
-import { GIG_CONTRACT_ID } from '../constants';
+import { GIG_CONTRACT_ID, ESCROW_CONTRACT_ID } from '../constants';
 import type { Job, MilestoneInput, JobStatus, MilestoneStatus } from '../types';
 
 function parseJobStatus(val: string): JobStatus {
@@ -47,6 +47,15 @@ export class JobContractClient {
 
   constructor(contractId: string = GIG_CONTRACT_ID) {
     this.contractId = contractId;
+  }
+
+  async initializeContract(publicKey: string, escrowContract: string = ESCROW_CONTRACT_ID): Promise<{ hash: string }> {
+    return stellar.buildAndSignTx({
+      publicKey,
+      contractId: this.contractId,
+      method: 'initialize',
+      args: [StellarSdk.nativeToScVal(escrowContract, { type: 'address' })],
+    });
   }
 
   async getJobCount(publicKey: string): Promise<number> {
@@ -108,17 +117,30 @@ export class JobContractClient {
       ])
     );
 
-    return stellar.buildAndSignTx({
-      publicKey: params.publicKey,
-      contractId: this.contractId,
-      method: 'create_job',
-      args: [
-        StellarSdk.nativeToScVal(params.publicKey, { type: 'address' }),
-        StellarSdk.nativeToScVal(params.title, { type: 'string' }),
-        StellarSdk.nativeToScVal(params.description, { type: 'string' }),
-        StellarSdk.xdr.ScVal.scvVec(milestoneVals),
-      ],
-    });
+    const callCreate = () =>
+      stellar.buildAndSignTx({
+        publicKey: params.publicKey,
+        contractId: this.contractId,
+        method: 'create_job',
+        args: [
+          StellarSdk.nativeToScVal(params.publicKey, { type: 'address' }),
+          StellarSdk.nativeToScVal(params.title, { type: 'string' }),
+          StellarSdk.nativeToScVal(params.description, { type: 'string' }),
+          StellarSdk.xdr.ScVal.scvVec(milestoneVals),
+        ],
+      });
+
+    try {
+      return await callCreate();
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : '';
+      if (msg.includes('not initialized')) {
+        /* Auto-initialize contract if uninitialized */
+        await this.initializeContract(params.publicKey);
+        return await callCreate();
+      }
+      throw err;
+    }
   }
 
   async acceptJob(publicKey: string, jobId: number): Promise<{ hash: string }> {
