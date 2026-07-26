@@ -129,7 +129,7 @@ export default function CreateGigPage() {
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8 animate-fade-in">
       <div className="border-b border-surface-700/50 pb-8 mb-8">
         <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-brand-400 mb-2">
-          <Sparkles className="h-4 w-4 text-neon-cyan animate-pulse" />
+          <Sparkles className="h-4 w-4 text-neon-emerald animate-pulse" />
           Soroban Escrow Instantiation
         </div>
         <h1 className="text-3xl font-black text-white sm:text-5xl tracking-tight">Post a New Gig</h1>
@@ -232,7 +232,7 @@ export default function CreateGigPage() {
         {/* Total */}
         <div className="flex items-center justify-between rounded-2xl border border-brand-500/40 bg-gradient-to-r from-brand-600/15 via-surface-900 to-brand-600/15 p-5 shadow-lg shadow-brand-500/5">
           <span className="flex items-center gap-2.5 text-base font-bold text-brand-300">
-            <FiDollarSign className="h-5 w-5 text-neon-cyan" />
+            <FiDollarSign className="h-5 w-5 text-neon-emerald" />
             Total Locked Escrow Amount
           </span>
           <span className="text-2xl font-black text-white">
@@ -245,7 +245,7 @@ export default function CreateGigPage() {
           type="submit"
           loading={txStatus === 'pending'}
           icon={<FiSend className="h-5 w-5" />}
-          className="w-full h-14 text-base font-bold shadow-neon-violet"
+          className="w-full h-14 text-base font-bold shadow-neon-gold"
         >
           {txStatus === 'pending' ? 'Instantiating Soroban Vault...' : 'Instantiate Gig & Lock Escrow'}
         </Button>

@@ -37,7 +37,7 @@ export default function GigsPage() {
       <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between border-b border-surface-700/50 pb-8">
         <div>
           <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-brand-400 mb-2">
-            <Sparkles className="h-4 w-4 text-neon-cyan animate-pulse" />
+            <Sparkles className="h-4 w-4 text-neon-emerald animate-pulse" />
             Decentralized Soroban Ledger
           </div>
           <h1 className="text-3xl font-black text-white sm:text-5xl tracking-tight">Browse Open Gigs</h1>
@@ -45,7 +45,7 @@ export default function GigsPage() {
             {jobs.length} active freelance gig contract{jobs.length === 1 ? '' : 's'} available on Soroban
           </p>
         </div>
-        <Link to="/create" className="btn-primary shadow-neon-violet">
+        <Link to="/create" className="btn-primary shadow-neon-gold">
           <FiBriefcase className="h-4 w-4" />
           Post a New Gig
         </Link>
@@ -72,7 +72,7 @@ export default function GigsPage() {
               onClick={() => setStatusFilter(s)}
               className={`rounded-xl px-4 py-2 text-xs font-bold capitalize transition-all duration-200 ${
                 statusFilter === s
-                  ? 'bg-gradient-to-r from-brand-600 to-indigo-600 text-white shadow-md shadow-brand-500/20 border border-brand-400/30'
+                  ? 'bg-gradient-to-r from-amber-600 via-brand-500 to-amber-500 text-surface-950 shadow-md shadow-brand-500/20 border border-brand-400/40'
                   : 'bg-surface-800/60 text-surface-400 hover:text-white hover:bg-surface-800 border border-surface-700/50'
               }`}
             >

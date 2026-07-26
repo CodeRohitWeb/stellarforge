@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Badge from '@/components/ui/Badge';
 import { stellar } from '@/lib/stellar';
 import type { Job } from '@/lib/types';
-import { FiArrowRight, FiLayers, FiUser, FiZap } from 'react-icons/fi';
+import { FiArrowRight, FiLayers, FiUser } from 'react-icons/fi';
 
 interface JobCardProps {
   job: Job;
@@ -13,9 +13,9 @@ export default function JobCard({ job }: JobCardProps) {
 
   return (
     <Link to={`/jobs/${job.id}`}>
-      <div className="card-interactive group relative overflow-hidden border-surface-700/60 bg-surface-900/80 hover:border-brand-500/50 hover:shadow-neon-violet transition-all duration-300" id={`job-card-${job.id}`}>
+      <div className="card-interactive group relative overflow-hidden border-surface-700/60 bg-surface-900/80 hover:border-brand-500/50 hover:shadow-neon-gold transition-all duration-300" id={`job-card-${job.id}`}>
         <div className="flex items-start justify-between gap-3">
-          <h3 className="text-lg font-bold text-white line-clamp-1 group-hover:text-brand-300 transition-colors">
+          <h3 className="text-lg font-bold text-white line-clamp-1 group-hover:text-brand-400 transition-colors">
             {job.title}
           </h3>
           <Badge status={job.status} />
@@ -31,7 +31,7 @@ export default function JobCard({ job }: JobCardProps) {
             {stellar.formatAddress(job.client, 4, 4)}
           </span>
           <span className="flex items-center gap-1.5 rounded-lg bg-surface-800/80 px-2.5 py-1 border border-surface-700/50">
-            <FiLayers className="h-3.5 w-3.5 text-neon-cyan" />
+            <FiLayers className="h-3.5 w-3.5 text-neon-emerald" />
             {completedMilestones}/{job.milestones.length} Milestones
           </span>
         </div>
@@ -45,7 +45,7 @@ export default function JobCard({ job }: JobCardProps) {
             </p>
           </div>
           
-          <span className="flex items-center gap-1.5 text-xs font-bold text-brand-300 opacity-80 group-hover:opacity-100 group-hover:translate-x-1 transition-all">
+          <span className="flex items-center gap-1.5 text-xs font-bold text-brand-400 opacity-80 group-hover:opacity-100 group-hover:translate-x-1 transition-all">
             View Contract <FiArrowRight className="h-4 w-4" />
           </span>
         </div>

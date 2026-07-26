@@ -26,8 +26,8 @@ export default function Navbar() {
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-10">
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-brand-600 via-brand-500 to-neon-cyan shadow-lg shadow-brand-500/30 group-hover:scale-105 group-hover:shadow-brand-500/50 transition-all duration-300">
-              <Sparkles className="h-5 w-5 text-white animate-pulse" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-amber-600 via-brand-500 to-amber-400 shadow-lg shadow-brand-500/25 group-hover:scale-105 group-hover:shadow-brand-500/40 transition-all duration-300">
+              <Sparkles className="h-5 w-5 text-surface-950 animate-pulse" />
             </div>
             <span className="text-xl font-extrabold tracking-tight text-white group-hover:text-brand-300 transition-colors">
               Stellar<span className="text-brand-400">Forge</span>
@@ -43,7 +43,7 @@ export default function Navbar() {
                   to={link.href}
                   className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 ${
                     isActive
-                      ? 'bg-brand-600/30 text-brand-300 border border-brand-500/40 shadow-sm'
+                      ? 'bg-brand-500/20 text-brand-300 border border-brand-500/40 shadow-sm'
                       : 'text-surface-400 hover:text-surface-100 hover:bg-surface-800/50'
                   }`}
                 >
@@ -83,7 +83,7 @@ export default function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className={`rounded-xl px-4 py-3 text-sm font-bold transition-all ${
                     isActive
-                      ? 'bg-brand-600/30 text-brand-300 border border-brand-500/40'
+                      ? 'bg-brand-500/20 text-brand-300 border border-brand-500/40'
                       : 'text-surface-300 hover:bg-surface-800 hover:text-surface-100'
                   }`}
                 >

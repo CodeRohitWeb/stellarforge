@@ -73,8 +73,8 @@ export default function DashboardPage() {
       icon: FiCreditCard,
       label: 'Total Spent',
       value: `${stats.totalSpent.toFixed(2)} XLM`,
-      color: 'text-neon-cyan',
-      bg: 'bg-neon-cyan/15 border-neon-cyan/30',
+      color: 'text-neon-copper',
+      bg: 'bg-neon-copper/15 border-neon-copper/30',
     },
     {
       icon: FiBriefcase,
@@ -111,7 +111,7 @@ export default function DashboardPage() {
       <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between border-b border-surface-700/50 pb-8">
         <div>
           <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-brand-400 mb-2">
-            <Sparkles className="h-4 w-4 text-neon-cyan animate-pulse" />
+            <Sparkles className="h-4 w-4 text-neon-emerald animate-pulse" />
             Soroban Account Workspace
           </div>
           <h1 className="text-3xl font-black text-white sm:text-5xl tracking-tight">Contract Dashboard</h1>
@@ -119,7 +119,7 @@ export default function DashboardPage() {
             {stellar.formatAddress(publicKey, 8, 8)}
           </p>
         </div>
-        <Link to="/create" className="btn-primary shadow-neon-violet">
+        <Link to="/create" className="btn-primary shadow-neon-gold">
           <FiBriefcase className="h-4 w-4" />
           Post a New Gig
         </Link>
@@ -177,7 +177,7 @@ export default function DashboardPage() {
               )}
               {stats.freelancerGigs.length > 0 && (
                 <div>
-                  <h3 className="mb-4 text-xs font-extrabold uppercase tracking-widest text-neon-cyan">gigs claimed as freelancer</h3>
+                  <h3 className="mb-4 text-xs font-extrabold uppercase tracking-widest text-neon-emerald">gigs claimed as freelancer</h3>
                   <div className="grid gap-6 sm:grid-cols-2">
                     {stats.freelancerGigs.map((job) => (
                       <JobCard key={job.id} job={job} />
@@ -206,7 +206,7 @@ export default function DashboardPage() {
           {stats.clientGigs.length > 0 && stats.freelancerGigs.length === 0 && (
             <div>
               <h2 className="mb-4 text-xl font-bold text-white flex items-center gap-2">
-                <FiCreditCard className="text-neon-cyan" />
+                <FiCreditCard className="text-brand-400" />
                 Spending Telemetry
               </h2>
               <div className="card p-5 border-surface-700/60 bg-surface-900/90">
@@ -236,7 +236,7 @@ export default function DashboardPage() {
           {/* Activity feed */}
           <div>
             <h2 className="mb-4 text-xl font-bold text-white flex items-center gap-2">
-              <FiActivity className="text-neon-cyan" />
+              <FiActivity className="text-neon-emerald" />
               Contract Event Stream
             </h2>
             <ActivityFeed events={events} loading={eventsLoading} />
