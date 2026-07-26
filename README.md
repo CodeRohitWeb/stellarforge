@@ -9,6 +9,10 @@
 [![Network](https://img.shields.io/badge/Network-Stellar_Testnet-06b6d4?style=for-the-badge&logo=stellar)](https://stellar.expert/explorer/testnet)
 [![Built for RiseIn](https://img.shields.io/badge/Built_for-RiseIn_Level_3-10b981?style=for-the-badge)](https://www.risein.com/)
 
+**[🌍 Live Demo: View Deployed App](https://stellarforge.netlify.app/)** *(Replace with actual link if different)*
+<br/>
+**[🎥 Watch the Demo Video on Google Drive](https://drive.google.com/file/d/1v3pDnLrf_hNgqLtRHn33UgUV64BfRDxL/view?usp=sharing)**
+
 </div>
 
 ---
@@ -35,6 +39,20 @@
 Freelancers and clients struggle with trust. Traditional platforms charge high fees, hold payments indefinitely, and act as centralized intermediaries.
 
 **StellarForge** eliminates the middleman using programmable Soroban smart contracts. Clients lock payment in an on-chain escrow vault before work begins. Funds are released automatically per milestone upon approval — no platform fees, no payment delays, no trust required.
+
+---
+
+## 🖼️ Application UI
+
+<div align="center">
+  <img src="submission%20assets/ui.png" alt="StellarForge Dashboard UI" width="800" />
+  <br/>
+  <br/>
+  <img src="submission%20assets/ui2.png" alt="StellarForge Gig UI" width="800" />
+  <br/>
+  <br/>
+  <img src="submission%20assets/ui3.png" alt="StellarForge Escrow UI" width="800" />
+</div>
 
 ---
 

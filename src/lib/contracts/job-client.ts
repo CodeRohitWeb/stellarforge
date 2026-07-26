@@ -136,7 +136,20 @@ export class JobContractClient {
       const msg = err instanceof Error ? err.message : '';
       if (msg.toLowerCase().includes('not initialized') || msg.includes('Contract, #2')) {
         /* Auto-initialize contract if uninitialized */
-        await this.initializeContract(params.publicKey);
+        const initResult = await this.initializeContract(params.publicKey);
+        
+        // Wait for the initialization transaction to be confirmed on-chain
+        let status = 'PENDING';
+        while (status === 'PENDING') {
+          await new Promise(resolve => setTimeout(resolve, 3000));
+          const res = await stellar.pollTransaction(initResult.hash);
+          status = res.status;
+        }
+
+        if (status === 'FAILED') {
+          throw new Error('Failed to initialize contract on-chain.');
+        }
+
         return await callCreate();
       }
       throw err;
