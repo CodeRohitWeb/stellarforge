@@ -1,5 +1,3 @@
-
-
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from "react-router-dom";
 import { useWallet } from '@/hooks/useWallet';
@@ -8,8 +6,9 @@ import { stellar } from '@/lib/stellar';
 import Button from '@/components/ui/Button';
 import toast from 'react-hot-toast';
 import type { MilestoneInput, TransactionStatus } from '@/lib/types';
-import { FiDollarSign, FiPlus, FiSend, FiTrash2 } from 'react-icons/fi';
+import { FiDollarSign, FiPlus, FiSend, FiTrash2, FiShield } from 'react-icons/fi';
 import { trackEvent } from '@/lib/analytics';
+import { Sparkles } from 'lucide-react';
 
 export default function CreateGigPage() {
   const navigate = useNavigate();
@@ -114,89 +113,98 @@ export default function CreateGigPage() {
 
   if (!isConnected) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-20 text-center">
-        <h1 className="text-2xl font-bold text-surface-100">Connect Wallet</h1>
-        <p className="mt-3 text-surface-400">
-          Connect your Stellar wallet to post a new gig.
+      <div className="mx-auto max-w-3xl px-4 py-24 text-center">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-500/10 border border-brand-500/30 text-brand-400 mb-6">
+          <FiShield className="h-8 w-8" />
+        </div>
+        <h1 className="text-3xl font-black text-white">Connect Wallet First</h1>
+        <p className="mt-3 text-base text-surface-300">
+          Connect your Freighter Stellar wallet to instantiate a Soroban escrow gig vault.
         </p>
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8 animate-fade-in">
-      <h1 className="text-2xl font-bold text-surface-100 sm:text-3xl">Post a Gig</h1>
-      <p className="mt-2 text-sm text-surface-400">
-        Define milestones with individual payment amounts. The total will be locked in escrow on-chain.
-      </p>
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8 animate-fade-in">
+      <div className="border-b border-surface-700/50 pb-8 mb-8">
+        <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-brand-400 mb-2">
+          <Sparkles className="h-4 w-4 text-neon-cyan animate-pulse" />
+          Soroban Escrow Instantiation
+        </div>
+        <h1 className="text-3xl font-black text-white sm:text-5xl tracking-tight">Post a New Gig</h1>
+        <p className="mt-2 text-base text-surface-300">
+          Define milestone deliverables with individual payment amounts. The total will be locked in Soroban escrow on-chain.
+        </p>
+      </div>
 
-      <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-8">
         {/* Title */}
         <label className="block">
-          <span className="mb-2 block text-sm font-medium text-surface-300">Gig Title</span>
+          <span className="mb-2.5 block text-sm font-bold uppercase tracking-wider text-surface-300">Gig Title</span>
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="e.g. Build a responsive landing page"
-            className="field-input"
+            placeholder="e.g. Build a responsive Soroban dApp landing page"
+            className="field-input h-14 text-base"
             disabled={txStatus === 'pending'}
           />
         </label>
 
         {/* Description */}
         <label className="block">
-          <span className="mb-2 block text-sm font-medium text-surface-300">Description</span>
+          <span className="mb-2.5 block text-sm font-bold uppercase tracking-wider text-surface-300">Description</span>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Describe the work, deliverables, and acceptance criteria..."
-            rows={4}
-            className="field-input h-auto py-3 resize-none"
+            placeholder="Describe scope of work, technical requirements, and acceptance criteria..."
+            rows={5}
+            className="field-input h-auto py-4 text-base resize-none"
             disabled={txStatus === 'pending'}
           />
         </label>
 
         {/* Milestones */}
         <div>
-          <div className="mb-3 flex items-center justify-between">
-            <span className="text-sm font-medium text-surface-300">
-              Milestones ({milestones.length})
+          <div className="mb-4 flex items-center justify-between">
+            <span className="text-sm font-bold uppercase tracking-wider text-surface-300">
+              Milestone Breakdown ({milestones.length})
             </span>
             <button
               type="button"
               onClick={addMilestone}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-brand-400 hover:text-brand-300 transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl bg-brand-500/10 px-4 py-2 text-xs font-extrabold text-brand-300 border border-brand-500/30 hover:bg-brand-500/20 transition-all"
             >
-              <FiPlus className="h-3.5 w-3.5" />
+              <FiPlus className="h-4 w-4" />
               Add Milestone
             </button>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-4">
             {milestones.map((m, index) => (
               <div
                 key={index}
-                className="rounded-xl border border-surface-700 bg-surface-800/60 p-4"
+                className="rounded-2xl border border-surface-700/70 bg-surface-900/80 p-5 shadow-xl"
               >
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-bold text-brand-400">
-                    MILESTONE {index + 1}
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs font-black tracking-widest text-brand-400 bg-brand-500/10 px-3 py-1 rounded-full border border-brand-500/20">
+                    MILESTONE 0{index + 1}
                   </span>
                   {milestones.length > 1 && (
                     <button
                       type="button"
                       onClick={() => removeMilestone(index)}
-                      className="text-surface-500 hover:text-red-400 transition-colors"
+                      className="text-surface-500 hover:text-rose-400 p-1.5 rounded-lg hover:bg-rose-500/10 transition-all"
                     >
-                      <FiTrash2 className="h-3.5 w-3.5" />
+                      <FiTrash2 className="h-4 w-4" />
                     </button>
                   )}
                 </div>
-                <div className="grid gap-3 sm:grid-cols-[1fr_140px]">
+                <div className="grid gap-4 sm:grid-cols-[1fr_160px]">
                   <input
                     value={m.description}
                     onChange={(e) => updateMilestone(index, 'description', e.target.value)}
-                    placeholder="Milestone description"
+                    placeholder="Milestone description or deliverable target"
                     className="field-input"
                     disabled={txStatus === 'pending'}
                   />
@@ -208,10 +216,10 @@ export default function CreateGigPage() {
                       value={m.amount}
                       onChange={(e) => updateMilestone(index, 'amount', e.target.value)}
                       placeholder="0.00"
-                      className="field-input pr-12"
+                      className="field-input pr-14 font-bold"
                       disabled={txStatus === 'pending'}
                     />
-                    <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-surface-500">
+                    <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs font-extrabold text-brand-400">
                       XLM
                     </span>
                   </div>
@@ -222,13 +230,13 @@ export default function CreateGigPage() {
         </div>
 
         {/* Total */}
-        <div className="flex items-center justify-between rounded-xl border border-brand-500/20 bg-brand-500/5 px-4 py-3">
-          <span className="flex items-center gap-2 text-sm font-medium text-brand-300">
-            <FiDollarSign className="h-4 w-4" />
-            Total Escrow Amount
+        <div className="flex items-center justify-between rounded-2xl border border-brand-500/40 bg-gradient-to-r from-brand-600/15 via-surface-900 to-brand-600/15 p-5 shadow-lg shadow-brand-500/5">
+          <span className="flex items-center gap-2.5 text-base font-bold text-brand-300">
+            <FiDollarSign className="h-5 w-5 text-neon-cyan" />
+            Total Locked Escrow Amount
           </span>
-          <span className="text-lg font-bold text-surface-100">
-            {totalAmount.toFixed(2)} XLM
+          <span className="text-2xl font-black text-white">
+            {totalAmount.toFixed(2)} <span className="text-sm text-brand-400 font-bold">XLM</span>
           </span>
         </div>
 
@@ -236,10 +244,10 @@ export default function CreateGigPage() {
         <Button
           type="submit"
           loading={txStatus === 'pending'}
-          icon={<FiSend className="h-4 w-4" />}
-          className="w-full h-12 text-base"
+          icon={<FiSend className="h-5 w-5" />}
+          className="w-full h-14 text-base font-bold shadow-neon-violet"
         >
-          {txStatus === 'pending' ? 'Creating Gig...' : 'Post Gig on Stellar'}
+          {txStatus === 'pending' ? 'Instantiating Soroban Vault...' : 'Instantiate Gig & Lock Escrow'}
         </Button>
       </form>
     </div>
