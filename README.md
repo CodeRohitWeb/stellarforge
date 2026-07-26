@@ -228,6 +228,16 @@ soroban contract deploy \
 
 ---
 
+## ⚙️ CI/CD Pipeline
+
+StellarForge uses automated continuous integration and deployment pipelines to ensure code quality and seamless releases.
+
+<div align="center">
+  <img src="submission%20assets/cicd.png" alt="StellarForge CI/CD Pipeline" width="800" />
+</div>
+
+---
+
 ## 🧪 Testing
 
 ```bash
