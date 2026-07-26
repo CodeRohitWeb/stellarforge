@@ -23,6 +23,11 @@ export class StellarHelper {
     this.rpcServer = new StellarSdk.rpc.Server(STELLAR_RPC_URL);
   }
 
+  /* ─── Contract ID Validator ─── */
+  private isValidContractId(contractId: string): boolean {
+    return Boolean(contractId && typeof contractId === 'string' && contractId.length === 56 && contractId.startsWith('C'));
+  }
+
   /* ─── Wallet ─── */
 
   getKit(): StellarWalletsKit {
@@ -91,6 +96,10 @@ export class StellarHelper {
     method: string;
     args?: StellarSdk.xdr.ScVal[];
   }): Promise<{ hash: string }> {
+    if (!this.isValidContractId(params.contractId)) {
+      throw new Error('Invalid contract ID configured.');
+    }
+
     const sourceAccount = await this.server.loadAccount(params.publicKey);
     const contract = new StellarSdk.Contract(params.contractId);
     const args = params.args || [];
@@ -136,6 +145,10 @@ export class StellarHelper {
     method: string;
     args?: StellarSdk.xdr.ScVal[];
   }): Promise<StellarSdk.xdr.ScVal | null> {
+    if (!this.isValidContractId(params.contractId)) {
+      return null;
+    }
+
     const sourceAccount = await this.server.loadAccount(params.publicKey);
     const contract = new StellarSdk.Contract(params.contractId);
     const args = params.args || [];
@@ -183,6 +196,10 @@ export class StellarHelper {
   /* ─── Contract Events ─── */
 
   async getContractEvents(contractId: string, limit: number = 10): Promise<ContractEvent[]> {
+    if (!this.isValidContractId(contractId)) {
+      return [];
+    }
+
     try {
       const latestLedger = await this.rpcServer.getLatestLedger();
       const response = await this.rpcServer.getEvents({
@@ -208,6 +225,7 @@ export class StellarHelper {
   /* ─── Utilities ─── */
 
   formatAddress(address: string, start: number = 4, end: number = 4): string {
+    if (!address) return '';
     if (address.length <= start + end) return address;
     return `${address.slice(0, start)}...${address.slice(-end)}`;
   }
