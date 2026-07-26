@@ -1,11 +1,19 @@
 import posthog from 'posthog-js';
 
-// Dummy key for MVP validation purposes
-const POSTHOG_KEY = 'phc_dummy_key_for_stellar_forge';
-const POSTHOG_HOST = 'https://app.posthog.com';
+const POSTHOG_KEY = import.meta.env.VITE_POSTHOG_KEY || 'phc_dummy_key_for_stellar_forge';
+const POSTHOG_HOST = import.meta.env.VITE_POSTHOG_HOST || 'https://app.posthog.com';
+
+let isInitialized = false;
 
 export const initAnalytics = () => {
-  if (typeof window !== 'undefined') {
+  if (typeof window === 'undefined' || isInitialized) return;
+  
+  isInitialized = true;
+
+  // Only send real requests if a real production API key is supplied
+  const isDummyKey = !import.meta.env.VITE_POSTHOG_KEY || POSTHOG_KEY.includes('dummy');
+
+  if (!isDummyKey) {
     posthog.init(POSTHOG_KEY, {
       api_host: POSTHOG_HOST,
       autocapture: true,
@@ -19,7 +27,8 @@ export const trackEvent = (eventName: string, properties?: Record<string, unknow
   if (import.meta.env.DEV) {
     console.log(`[Analytics] ${eventName}`, properties);
   }
-  if (typeof window !== 'undefined') {
+  const isDummyKey = !import.meta.env.VITE_POSTHOG_KEY || POSTHOG_KEY.includes('dummy');
+  if (typeof window !== 'undefined' && !isDummyKey && isInitialized) {
     posthog.capture(eventName, properties);
   }
 };

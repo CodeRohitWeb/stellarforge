@@ -1,10 +1,9 @@
 import { Link, useLocation } from "react-router-dom";
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { FiMenu, FiX } from 'react-icons/fi';
 import { Sparkles } from 'lucide-react';
 import WalletButton from '@/components/wallet/WalletButton';
 import NotificationBell from '@/components/layout/NotificationBell';
-import { initAnalytics } from '@/lib/analytics';
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -16,10 +15,6 @@ const navLinks = [
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
-
-  useEffect(() => {
-    initAnalytics();
-  }, []);
 
   return (
     <nav className="sticky top-0 z-40 w-full border-b border-surface-700/50 glass">
